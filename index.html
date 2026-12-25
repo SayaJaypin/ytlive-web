@@ -40,7 +40,7 @@ header{position:sticky;top:0;z-index:5;background:#0f0f0f;padding:14px 15px 10px
   results.innerHTML='<div class="status">Memuat video...</div>';$('heading').textContent=q?'Hasil penelusuran':'Rekomendasi';
   try{
    const params=new URLSearchParams();if(q)params.set('q',q);if(kind!=='home')params.set('category',kind);
-   const r=await fetch('/api/videos?'+params.toString(),{headers:{Accept:'application/json'}});
+   const r=await fetch('https://ytlive-webb.vercel.app/api/videos?'+params.toString(),{headers:{Accept:'application/json'}});
    const data=await r.json();if(!r.ok)throw new Error(data.error||'Gagal memuat video');
    current=data.items||[];if(!current.length){results.innerHTML='<div class="status">Video tidak ditemukan.</div>';return}
    results.innerHTML=current.map((v,i)=>`<article class="video" data-index="${i}"><img class="thumb" src="${esc(v.thumbnail)}" loading="${i>2?'lazy':'eager'}" alt=""><div class="vinfo"><div class="channel">${esc((v.channelTitle||'Y')[0])}</div><div style="min-width:0"><div class="vtitle">${esc(v.title)}</div><div class="vmeta">${esc(v.channelTitle||'YouTube')}<br>${fmt(v.viewCount)} tayangan · ${esc(v.publishedAt||'')}</div></div></div></article>`).join('');
