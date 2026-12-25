@@ -34,7 +34,7 @@ export default async function handler(req, res) {
       if (!r.ok) throw new Error(d.error?.message || 'YouTube live API error');
       ids = (d.items || []).map(x => x.id?.videoId).filter(Boolean);
     } else {
-      const p = new URLSearchParams({ part: 'snippet', chart: 'mostPopular', regionCode, maxResults: '15', key });
+      const p = new URLSearchParams({ part: 'snippet,statistics', chart: 'mostPopular', regionCode, maxResults: '15', key });
       if (category === 'music') p.set('videoCategoryId', '10');
       if (category === 'gaming') p.set('videoCategoryId', '20');
       const r = await fetch(base + 'videos?' + p);
